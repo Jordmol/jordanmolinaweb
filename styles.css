@@ -1,0 +1,483 @@
+/* =========================================================================
+   CSS Variables & Tokens
+   ========================================================================= */
+   :root {
+    --color-bg-primary: #F6F7F5; /* soft off-white */
+    --color-bg-secondary: #E6EBEF; /* secondary soft section tone */
+    --color-text: #1F2933; /* charcoal */
+    --color-accent: #557A95; /* muted ocean blue */
+    
+    --font-primary: 'Inter', sans-serif;
+    
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    --spacing-xl: 6rem;
+    
+    --radius-md: 12px;
+    --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.04);
+    --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.08);
+
+    --transition-standard: 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --transition-fast: 0.3s ease;
+}
+
+/* =========================================================================
+   Reset & Base Styles
+   ========================================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-primary);
+    color: var(--color-text);
+    background-color: var(--color-bg-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    font-size: 16px;
+    font-weight: 400;
+}
+
+/* =========================================================================
+   Typography
+   ========================================================================= */
+h1, h2, h3 {
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-text);
+}
+
+h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    letter-spacing: -0.02em;
+    margin-bottom: var(--spacing-md);
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    margin-bottom: var(--spacing-lg);
+    letter-spacing: -0.01em;
+}
+
+h3 {
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-accent);
+}
+
+p, li {
+    font-size: 1.125rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--color-text);
+    opacity: 0.9;
+}
+
+ul {
+    list-style: none;
+}
+
+ul li {
+    padding-left: 1.5rem;
+    position: relative;
+    margin-bottom: 0.5rem;
+}
+
+ul li::before {
+    content: "•";
+    color: var(--color-accent);
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* =========================================================================
+   Layout & Structure
+   ========================================================================= */
+.section {
+    padding: var(--spacing-xl) 0;
+    width: 100%;
+}
+
+.bg-primary {
+    background-color: var(--color-bg-primary);
+}
+
+.bg-secondary {
+    background-color: var(--color-bg-secondary);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+.content-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* =========================================================================
+   Components
+   ========================================================================= */
+/* Hero Section */
+.hero {
+    position: relative;
+    height: 80vh;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.parallax-bg {
+    background-image: url('Vancouver.jpg');
+    background-size: cover;
+    background-position: center 0px;
+    background-repeat: no-repeat;
+    /* Using JS for parallax drift instead of fixed attachment to preserve image sharpness and size */
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        rgba(31, 41, 51, 0.7) 0%,
+        rgba(31, 41, 51, 0.3) 50%,
+        rgba(31, 41, 51, 0) 100%
+    ); /* Subtle cool overlay for text readability */
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding-top: var(--spacing-lg);
+    width: 100%;
+}
+
+.hero h1 {
+    color: #ffffff;
+    width: 100%;
+    max-width: 600px; /* Upper/center left area */
+}
+
+.hero p {
+    color: #ffffff;
+    font-size: 1.25rem;
+    max-width: 600px; /* Constrain text to left to reveal mountains on right */
+    opacity: 0.9;
+}
+
+/* Cards */
+.card {
+    background: #ffffff;
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    box-shadow: var(--shadow-soft);
+    border: 1px solid rgba(85, 122, 149, 0.1);
+}
+
+/* Hover Lift Effect */
+.hover-lift {
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* Results Section */
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.stat-card {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--spacing-lg) var(--spacing-md);
+}
+
+.stat-number {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    margin-bottom: var(--spacing-xs);
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 1rem;
+    color: var(--color-text);
+}
+
+.results-supporting-text {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* About Section */
+.about-container {
+    max-width: 900px;
+}
+
+.about-text {
+    text-align: left;
+}
+
+.headshot {
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+    object-fit: cover;
+    margin-bottom: var(--spacing-md);
+}
+
+.mobile-only-heading {
+    display: none;
+}
+
+/* Desktop layout for about */
+@media (min-width: 768px) {
+    .desktop-headshot {
+        float: right;
+        margin-left: var(--spacing-lg);
+        margin-bottom: var(--spacing-md);
+        width: 300px;
+        height: auto;
+    }
+    .mobile-headshot {
+        display: none;
+    }
+}
+
+/* Mobile layout for about */
+@media (max-width: 767px) {
+    .desktop-headshot {
+        display: none;
+    }
+    .mobile-headshot {
+        display: block;
+        max-width: 250px;
+        margin: 0 auto var(--spacing-md) auto;
+    }
+    .mobile-only-heading {
+        display: block;
+    }
+    .desktop-only-heading {
+        display: none;
+    }
+}
+
+
+/* Areas Grid */
+.areas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.category-card {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Skills Grid */
+.skills-card {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    justify-content: center;
+}
+
+.skills-list li {
+    padding: 0.5rem 1rem;
+    background: var(--color-bg-secondary);
+    border-radius: 20px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-accent);
+}
+
+.skills-list li::before {
+    display: none; /* remove bullet */
+}
+
+/* AI Section */
+.feature-card {
+    border: 2px solid var(--color-accent);
+    background: linear-gradient(to bottom right, #ffffff, var(--color-bg-secondary));
+    padding: var(--spacing-lg);
+}
+
+.ai-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+    text-align: left;
+    max-width: 500px;
+    margin: 0 auto var(--spacing-md) auto;
+}
+
+.ai-list li {
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+.ai-supporting-text {
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Tools Grid */
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-md);
+}
+
+/* Contact Section */
+.contact-link {
+    color: var(--color-accent);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+.contact-link:hover {
+    color: var(--color-text);
+}
+.social-link {
+    display: inline-block;
+    transition: transform var(--transition-fast);
+}
+.social-link:hover {
+    transform: translateY(-8px);
+}
+
+/* Final Line */
+.footer {
+    padding: var(--spacing-lg) 0;
+}
+
+.final-line {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--color-accent);
+    margin: 0;
+}
+
+/* =========================================================================
+   Animations & Transitions
+   ========================================================================= */
+
+/* Blur to Sharp (Page Load) */
+.blur-to-sharp {
+    filter: blur(15px);
+    transition: filter 1.5s ease-out;
+}
+
+.blur-to-sharp.is-loaded {
+    filter: blur(0);
+}
+
+/* Fade Up */
+.fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity var(--transition-standard), transform var(--transition-standard);
+    will-change: opacity, transform;
+}
+
+.fade-up.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stagger Reveal */
+.stagger-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity var(--transition-standard), transform var(--transition-standard);
+    will-change: opacity, transform;
+}
+
+.stagger-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* We handle the stagger delay dynamically via JS or specific nth-childs */
+@media (max-width: 768px) {
+    /* Reduce motion and spacing on mobile */
+    .hero {
+        background-attachment: scroll; /* Disable parallax on mobile for performance/ux */
+    }
+    
+    .section {
+        padding: var(--spacing-lg) 0;
+    }
+    
+    .hero-overlay {
+        background: rgba(31, 41, 51, 0.6); /* More consistent overlay on mobile */
+    }
+}
+
+/* Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    
+    .parallax-bg {
+        background-attachment: scroll !important;
+    }
+}
+
+/* Hero Zoom & Pan Intro Animation */
+.hero-pan-zoom {
+    /* 12s duration, ease-in-out for smooth starts/stops */
+    animation: hero-pan-animation 12s ease-in-out forwards;
+}
+
+@keyframes hero-pan-animation {
+    0% {
+        background-size: 130%;
+        background-position: 0% 50%; /* Left Side */
+    }
+    45% {
+        background-size: 130%;
+        background-position: 100% 50%; /* Right Side */
+    }
+    100% {
+        background-size: cover;
+        background-position: center 0px; /* Return to Original */
+    }
+}
